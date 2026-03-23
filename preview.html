@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Earn Hub</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- AdSense (replace with your code after approval) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+
+<style>
+body { font-family: Arial; margin:0; background:#f2f2f2; }
+
+header { background:#111; color:white; text-align:center; padding:15px; }
+
+nav {
+  background:#222;
+  padding:10px;
+  text-align:center;
+}
+nav a {
+  color:white;
+  margin:10px;
+  text-decoration:none;
+}
+
+.container { padding:15px; }
+
+.card {
+  background:white;
+  padding:15px;
+  margin:10px 0;
+  border-radius:10px;
+}
+
+button {
+  padding:10px;
+  background:green;
+  color:white;
+  border:none;
+  border-radius:5px;
+}
+
+input {
+  width:100%;
+  padding:10px;
+  margin:5px 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔥 Viral Landing -->
+<div style="background:linear-gradient(to right, purple, blue); color:white; padding:30px; text-align:center;">
+<h1>Earn Free USDT Daily 💰</h1>
+<p>No investment | Works worldwide | Start in 1 minute</p>
+<button onclick="document.getElementById('auth').scrollIntoView();" style="padding:15px; background:yellow; border:none;">
+Start Earning Now
+</button>
+</div>
+
+<header>
+<h2>💰 Earn Hub</h2>
+</header>
+
+<nav>
+<a href="#">Home</a>
+<a href="#">Earn</a>
+<a href="#">About</a>
+<a href="#">Contact</a>
+</nav>
+
+<div class="container">
+
+<!-- 📢 Content for AdSense -->
+<div class="card">
+<h2>Best Ways to Earn Money Online in 2026</h2>
+<p>Looking to earn online using your smartphone? Here are legit methods:</p>
+<ul>
+<li>Microtask platforms</li>
+<li>Crypto learn & earn</li>
+<li>Referral programs</li>
+<li>Play-to-earn apps</li>
+</ul>
+</div>
+
+<!-- 🔐 Auth -->
+<div id="auth" class="card">
+<h3>Login / Register</h3>
+<input id="username" placeholder="Username">
+<input id="password" type="password" placeholder="Password">
+<button onclick="register()">Register</button>
+<button onclick="login()">Login</button>
+</div>
+
+<!-- 💰 App -->
+<div id="app" style="display:none;">
+
+<div class="card">
+<h3>Welcome <span id="user"></span></h3>
+<p>Balance: <span id="balance">0</span> coins</p>
+</div>
+
+<div class="card">
+<h4>Watch & Earn</h4>
+<button onclick="task()">Earn 10</button>
+</div>
+
+<div class="card">
+<h4>External Task</h4>
+<a href="https://www.binance.com/en/activity/referral-entry" target="_blank">
+<button onclick="task()">Go & Earn</button>
+</a>
+</div>
+
+<div class="card">
+<h4>Withdraw (USDT)</h4>
+<input id="wallet" placeholder="Enter USDT Wallet">
+<button onclick="withdraw()">Request Withdrawal</button>
+</div>
+
+<button onclick="logout()">Logout</button>
+
+</div>
+
+<!-- 📄 About -->
+<div class="card">
+<h3>About</h3>
+<p>This platform helps users discover ways to earn money online using simple tasks and referrals.</p>
+</div>
+
+<!-- 🔒 Privacy -->
+<div class="card">
+<h3>Privacy Policy</h3>
+<p>We do not collect personal data. Third-party ads may use cookies.</p>
+</div>
+
+<!-- 📞 Contact -->
+<div class="card">
+<h3>Contact</h3>
+<p>Email: your@email.com</p>
+</div>
+
+</div>
+
+<script>
+let currentUser = null;
+
+function register() {
+  let u = username.value;
+  let p = password.value;
+
+  if(localStorage.getItem(u)) {
+    alert("User exists!");
+    return;
+  }
+
+  let data = { password:p, balance:0 };
+  localStorage.setItem(u, JSON.stringify(data));
+  alert("Registered!");
+}
+
+function login() {
+  let u = username.value;
+  let p = password.value;
+
+  let data = JSON.parse(localStorage.getItem(u));
+
+  if(data && data.password === p) {
+    currentUser = u;
+    document.getElementById("auth").style.display="none";
+    document.getElementById("app").style.display="block";
+    user.innerText = u;
+    updateBalance();
+  } else {
+    alert("Wrong login!");
+  }
+}
+
+function updateBalance() {
+  let data = JSON.parse(localStorage.getItem(currentUser));
+  balance.innerText = data.balance;
+}
+
+function task() {
+  let data = JSON.parse(localStorage.getItem(currentUser));
+  data.balance += 10;
+  localStorage.setItem(currentUser, JSON.stringify(data));
+  updateBalance();
+  alert("Earned 10 coins!");
+}
+
+function withdraw() {
+  let wallet = document.getElementById("wallet").value;
+  let data = JSON.parse(localStorage.getItem(currentUser));
+
+  if(data.balance < 100) {
+    alert("Minimum 100 coins");
+    return;
+  }
+
+  alert("Withdrawal request sent!\nWallet: " + wallet);
+  data.balance = 0;
+  localStorage.setItem(currentUser, JSON.stringify(data));
+  updateBalance();
+}
+
+function logout() {
+  location.reload();
+}
+</script>
+
+</body>
+</html>
